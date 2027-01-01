@@ -52,7 +52,7 @@
 /* Card videos crop from the top so the recorded site nav stays visible. */
 .project-v2-card { position: relative; }
 .project-v2-image-wrap video { object-position: top center; }
-.project-v2-hover-chip { position: absolute; left: 14px; bottom: 14px; z-index: 2; display: flex; flex-direction: column; gap: 2px; max-width: calc(100% - 28px); padding: 10px 14px; border-radius: 16px; background: rgba(10, 10, 12, 0.92); color: #fff; line-height: 1.25; opacity: 0; transform: translateY(4px); transition: opacity 0.25s ease, transform 0.25s ease; pointer-events: none; }
+.project-v2-hover-chip { position: absolute; left: 14px; bottom: 14px; z-index: 2; display: flex; flex-direction: row; align-items: baseline; gap: 8px; white-space: nowrap; max-width: calc(100% - 28px); padding: 10px 14px; border-radius: 999px; background: rgba(10, 10, 12, 0.92); color: #fff; line-height: 1.25; opacity: 0; transform: translateY(4px); transition: opacity 0.25s ease, transform 0.25s ease; pointer-events: none; }
 .project-v2-hover-name { font-size: 15px; font-weight: 600; }
 .project-v2-hover-services { font-size: 12px; opacity: 0.75; }
 .project-v2-card:hover .project-v2-hover-chip, .project-v2-card:focus-visible .project-v2-hover-chip { opacity: 1; transform: translateY(0); }
