@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 
 export default function ContactPage() {
-  const contactEmail = "wilson14.ca@gmail.com";
+  const contactEmail = "anantichukwudi.c@gmail.com";
 
   return (
     <main style={{ minHeight: "100vh", display: "flex", alignItems: "center", paddingTop: "120px", paddingBottom: "120px" }}>
