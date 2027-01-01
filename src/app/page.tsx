@@ -199,13 +199,27 @@ export default function Home() {
               transition={{ duration: 0.32, ease: easeOutExpo }}
             >
               <div className="project-v2-image-wrap">
-                <Image
-                  src={project.heroImage}
-                  alt={project.title}
-                  fill
-                  sizes="(max-width: 1120px) 100vw, 50vw"
-                  className="cover"
-                />
+                {project.cardVideo ? (
+                  <video
+                    src={project.cardVideo}
+                    poster={project.heroImage}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    preload="metadata"
+                    aria-label={project.title}
+                    style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+                  />
+                ) : (
+                  <Image
+                    src={project.heroImage}
+                    alt={project.title}
+                    fill
+                    sizes="(max-width: 1120px) 100vw, 50vw"
+                    className="cover"
+                  />
+                )}
               </div>
               <h3>{project.title}</h3>
               <p>{project.subtitle}</p>

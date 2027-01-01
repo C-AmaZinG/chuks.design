@@ -9,6 +9,7 @@ export interface ProjectData {
   title: string;
   subtitle: string;
   heroImage: string;
+  cardVideo?: string;
   externalLink: string;
   intro: string;
   metadata: {
@@ -71,6 +72,7 @@ export const caseStudies: Record<string, ProjectData> = {
     title: "Immortals",
     subtitle: "Website",
     heroImage: "/assets/Portfolio/Image/Immortal Cyber Team.png",
+    cardVideo: "/videos/immortals.mp4",
     externalLink: "https://www.immortals.co/",
     ...defaultPlaceholderContent,
     metadata: { ...defaultPlaceholderContent.metadata, role: "Lead designer" }
@@ -89,6 +91,7 @@ export const caseStudies: Record<string, ProjectData> = {
     title: "Eternal Cyber",
     subtitle: "Website",
     heroImage: "/assets/Portfolio/Image/EternalCyber.png",
+    cardVideo: "/videos/eternal-cyber.mp4",
     externalLink: "https://www.eternalcyber.com.au/",
     ...defaultPlaceholderContent
   },
@@ -173,6 +176,7 @@ export const caseStudies: Record<string, ProjectData> = {
     title: "DoraScribe",
     subtitle: "AI Platform",
     heroImage: "/assets/Portfolio/Image/DoraScribe.png",
+    cardVideo: "/videos/dorascribe.mp4",
     externalLink: "https://dorascribe.ai/",
     ...defaultPlaceholderContent,
     metadata: { ...defaultPlaceholderContent.metadata, type: "AI Platform", role: "Web designer and Growth designer" },
