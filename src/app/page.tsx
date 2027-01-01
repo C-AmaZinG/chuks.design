@@ -34,7 +34,7 @@ const testimonials = [
     name: "Oscar",
     role: "Founder",
     image:
-      "https://framerusercontent.com/images/HH8KrojyxZx6X20z1r13CSwiiWE.jpg?width=3648&height=3648",
+      "/oscar-ekponimo.jpg",
   },
   {
     quote:
@@ -42,15 +42,15 @@ const testimonials = [
     name: "Nedu",
     role: "Startup",
     image:
-      "https://framerusercontent.com/images/HqoHkPp6dpJFdgMqUKIaAXmy7o.jpg?width=3220&height=3220",
+      "/chinedu-nwangwu.jpg",
   },
   {
     quote:
-      "As a developer, I appreciated how practical the design system was. Everything was thoughtfully structured, responsive, and easy to translate into production.",
-    name: "Daniel",
-    role: "Full Stack Dev",
+      "Chukwudi is a talented designer with strong visual judgement and expertise across AI Web Development, web design, branding and creative marketing. He has a real ability to make complex technical ideas clear and engaging while staying true to the message and the brand.",
+    name: "Ty Miller",
+    role: "Managing Director, Threat Intelligence",
     image:
-      "https://framerusercontent.com/images/kAftuUN9iRKwIt9M6RqZo9NS314.jpg?width=3840&height=5275",
+      "/ty-miller.jpg",
   },
   {
     quote:
@@ -58,7 +58,7 @@ const testimonials = [
     name: "Ministry of Justice Delta State",
     role: "Government",
     image:
-      "https://framerusercontent.com/images/Y9KmJAQ4w53hsc4jJojfokLZ7D8.jpg?width=2662&height=3993",
+      "https://moj.dl.gov.ng/wp-content/uploads/2023/05/MINISTRY-OF-JUSTICE.svg",
   },
 ];
 
