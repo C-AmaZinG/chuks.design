@@ -9,6 +9,10 @@ export interface ProjectData {
   title: string;
   subtitle: string;
   heroImage: string;
+  caseBackground?: string;
+  hoverName?: string;
+  hoverServices?: string;
+  
   cardVideo?: string;
   externalLink: string;
   intro: string;
@@ -72,6 +76,9 @@ export const caseStudies: Record<string, ProjectData> = {
     title: "Immortals",
     subtitle: "Website",
     heroImage: "/assets/Portfolio/Image/Immortal Cyber Team.png",
+    caseBackground: "/assets/immortals-cyberpunk-city.jpg",
+    hoverName: "Immortals",
+    hoverServices: "Websites",
     cardVideo: "/videos/immortals.mp4",
     externalLink: "https://www.immortals.co/",
     ...defaultPlaceholderContent,
@@ -82,6 +89,9 @@ export const caseStudies: Record<string, ProjectData> = {
     title: "Threat Intelligence",
     subtitle: "Security Platform",
     heroImage: "/assets/Portfolio/Image/ThreatIntelligence.png",
+    caseBackground: "/assets/threat-red-gradient-mesh.jpg",
+    hoverName: "Threat",
+    hoverServices: "Branding \u2022 Websites",
     cardVideo: "/videos/threat-intelligence.mp4",
     externalLink: "https://www.threatintelligence.com/",
     ...defaultPlaceholderContent,
@@ -92,6 +102,9 @@ export const caseStudies: Record<string, ProjectData> = {
     title: "Eternal Cyber",
     subtitle: "Website",
     heroImage: "/assets/Portfolio/Image/EternalCyber.png",
+    caseBackground: "/assets/eternal-glassy-flow.jpg",
+    hoverName: "Eternal",
+    hoverServices: "Websites",
     cardVideo: "/videos/eternal-cyber.mp4",
     externalLink: "https://www.eternalcyber.com.au/",
     ...defaultPlaceholderContent
@@ -101,6 +114,9 @@ export const caseStudies: Record<string, ProjectData> = {
     title: "ZoeMed AI",
     subtitle: "AI Web App",
     heroImage: "/assets/Portfolio/Image/ZoeMD.png",
+    caseBackground: "/assets/zoemd-medical-teal.jpg",
+    hoverName: "ZoeMD",
+    hoverServices: "Websites",
     cardVideo: "/videos/zoemd.mp4",
     externalLink: "https://zoemed-ai.vercel.app/",
     intro: "ZoeMD is a physician-built, evidence-based clinical decision support tool scanning over 39 million peer-reviewed sources to deliver answers to healthcare professionals in seconds. Despite an exceptionally high product market fit and a 98% physician satisfaction rate, the legacy marketing site was failing to capture market demand.",
@@ -178,6 +194,9 @@ export const caseStudies: Record<string, ProjectData> = {
     title: "DoraScribe",
     subtitle: "AI Platform",
     heroImage: "/assets/Portfolio/Image/DoraScribe.png",
+    caseBackground: "/assets/dorascribe-soft-voice.jpg",
+    hoverName: "DoraScribe",
+    hoverServices: "Websites",
     cardVideo: "/videos/dorascribe.mp4",
     externalLink: "https://dorascribe.ai/",
     ...defaultPlaceholderContent,
