@@ -7,9 +7,7 @@ import "./casestudy.css";
 
 export async function generateStaticParams() {
   const projects = getAllProjects();
-  return projects.map((project) => ({
-    slug: project.slug,
-  }));
+  return projects.map((project) => ({ slug: project.slug }));
 }
 
 const sectionId = (heading: string) =>
@@ -18,37 +16,37 @@ const sectionId = (heading: string) =>
 export default async function CaseStudyPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const project = getProjectBySlug(slug);
-
-  if (!project) {
-    notFound();
-  }
+  if (!project) notFound();
 
   const allProjects = getAllProjects();
   const currentIndex = allProjects.findIndex((item) => item.slug === slug);
   const moreWork = [1, 2, 3].map(
     (offset) => allProjects[(currentIndex + offset) % allProjects.length]
   );
+  const gallery = project.process.filter((section) => section.image);
 
   const toc = [
     { label: "Overview", href: "#overview" },
     { label: "Problems", href: "#problems" },
     { label: "Solution", href: "#solution" },
     { label: "Results", href: "#results" },
-    ...project.process.map((section) => ({
-      label: section.heading,
-      href: `#${sectionId(section.heading)}`,
-    })),
+    ...project.process
+      .filter((section) => section.heading)
+      .map((section) => ({
+        label: section.heading as string,
+        href: `#${sectionId(section.heading as string)}`,
+      })),
     { label: "Gallery", href: "#gallery" },
     { label: "More work", href: "#more-work" },
   ];
 
   const meta: Array<[string, React.ReactNode]> = [
     ["Client", project.title],
-    ["Scope", project.hoverServices ?? project.type],
-    ["Year", project.timeline],
-    ["Role", project.role],
-    ["Status", project.status],
-    ["Tools", project.tools],
+    ["Scope", project.hoverServices ?? project.subtitle],
+    ["Year", project.metadata.timeline],
+    ["Role", project.metadata.role],
+    ["Status", project.metadata.status],
+    ["Tools", project.metadata.tools],
   ];
   if (project.externalLink) {
     meta.push([
@@ -66,15 +64,13 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
       </Link>
       <nav className="cs-toc" aria-label="Case study sections">
         {toc.map((item) => (
-          <a key={item.href} href={item.href}>
-            {item.label}
-          </a>
+          <a key={item.href} href={item.href}>{item.label}</a>
         ))}
       </nav>
 
       <header className="cs-column cs-header" id="overview">
         <h1>{project.title}</h1>
-        <p className="cs-intro">{project.description}</p>
+        <p className="cs-intro">{project.intro}</p>
         <dl className="cs-meta">
           {meta.map(([label, value]) => (
             <div className="cs-meta-row" key={label}>
@@ -93,16 +89,10 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           priority
           className="cs-hero-img"
         />
-        {project.heroVideo && (
+        {project.cardVideo && (
           <video
-            className="cs-hero-video"
-            style={{
-              left: `${project.heroVideo.left}%`,
-              top: `${project.heroVideo.top}%`,
-              width: `${project.heroVideo.width}%`,
-              height: `${project.heroVideo.height}%`,
-            }}
-            src={project.heroVideo.src}
+            className={`cs-hero-video case-hero-video case-hero-video--${slug}`}
+            src={project.cardVideo}
             poster={project.heroImage}
             autoPlay
             muted
@@ -125,29 +115,26 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         <p>{project.overview.results}</p>
       </section>
 
-      {project.process.map((section) => (
+      {project.process.map((section, index) => (
         <section
           className="cs-column cs-section"
-          id={sectionId(section.heading)}
-          key={section.heading}
+          id={section.heading ? sectionId(section.heading) : undefined}
+          key={section.heading ?? index}
         >
-          <h2>{section.heading}</h2>
-          <p>{section.body}</p>
+          {section.heading && <h2>{section.heading}</h2>}
+          {section.content.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
         </section>
       ))}
 
       <section className="cs-gallery" id="gallery">
         <h2 className="cs-column">Gallery</h2>
         <div className="cs-gallery-track">
-          {project.process.map((section) => (
+          {gallery.map((section) => (
             <figure key={section.heading}>
-              <Image
-                src={section.image}
-                alt={section.heading}
-                width={960}
-                height={640}
-              />
-              <figcaption>{section.heading}</figcaption>
+              <Image src={section.image as string} alt={section.heading ?? project.title} width={960} height={640} />
+              {section.heading && <figcaption>{section.heading}</figcaption>}
             </figure>
           ))}
         </div>
@@ -162,9 +149,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                 <Image src={item.caseBackground ?? item.heroImage} alt={item.title} fill />
               </span>
               <span className="cs-more-name">{item.hoverName ?? item.title}</span>
-              <span className="cs-more-services">
-                {item.hoverServices ?? item.type}
-              </span>
+              <span className="cs-more-services">{item.hoverServices ?? item.subtitle}</span>
             </Link>
           ))}
         </div>
@@ -176,9 +161,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             Visit the live site <ArrowUpRight size={16} />
           </a>
         ) : (
-          <Link href="/projects">
-            Back to projects <ArrowUpRight size={16} />
-          </Link>
+          <Link href="/projects">Back to projects <ArrowUpRight size={16} /></Link>
         )}
       </div>
     </main>
