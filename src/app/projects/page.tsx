@@ -8,7 +8,7 @@ import { getAllProjects } from "@/data/projects";
 
 const projects = getAllProjects();
 
-const contactEmail = "wilson14.ca@gmail.com";
+const contactEmail = "anantichukwudi.c@gmail.com";
 
 const easeOutExpo: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
