@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Archivo } from "next/font/google";
 import "./globals.css";
+import "./project-cards.css";
 import Script from "next/script";
 import Navbar from "./Navbar";
 
