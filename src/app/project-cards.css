@@ -1,0 +1,50 @@
+/* Project cards: rmoon-style hover chip, no text below the card. */
+.project-v2-card h3,
+.project-v2-card p {
+  display: none;
+}
+
+.project-v2-image-wrap {
+  position: relative;
+}
+
+.project-v2-image-wrap::after {
+  content: "OPEN";
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(10, 10, 12, 0.92);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  pointer-events: none;
+}
+
+.project-v2-card:hover .project-v2-image-wrap::after,
+.project-v2-card:focus-visible .project-v2-image-wrap::after {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.project-v2-image-wrap video {
+  transition: transform 0.45s ease;
+}
+
+.project-v2-card:hover .project-v2-image-wrap video {
+  transform: scale(1.03);
+}
+
+@media (hover: none) {
+  .project-v2-image-wrap::after {
+    opacity: 1;
+    transform: none;
+  }
+}
