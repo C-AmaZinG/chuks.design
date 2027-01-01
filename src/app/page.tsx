@@ -221,7 +221,7 @@ export default function Home() {
                   />
                 )}
               </div>
-              <span className="project-v2-hover-chip" aria-hidden="true"><span className="project-v2-hover-name">{project.title}</span><span className="project-v2-hover-services">{project.subtitle}</span></span><h3>{project.title}</h3>
+              <span className="project-v2-hover-chip" aria-hidden="true"><span className="project-v2-hover-name">{project.hoverName ?? project.title}</span><span className="project-v2-hover-services">{project.hoverServices ?? project.subtitle}</span></span><h3>{project.title}</h3>
               <p>{project.subtitle}</p>
             </motion.a>
           ))}
