@@ -62,7 +62,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
       </header>
 
       <section className="case-study-hero container">
-        <div className="case-study-hero-img">
+        <div className="case-study-hero-img">{project.cardVideo && (<video className="case-hero-video" src={project.cardVideo} autoPlay loop muted playsInline aria-hidden="true" />)}
           <Image 
             src={project.heroImage} 
             alt={project.title} 
