@@ -7,107 +7,163 @@ import "./casestudy.css";
 
 export async function generateStaticParams() {
   const projects = getAllProjects();
-  return projects.map((project) => ({
-    slug: project.slug,
-  }));
+  return projects.map((project) => ({ slug: project.slug }));
 }
+
+const sectionId = (heading: string) =>
+  heading.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
 export default async function CaseStudyPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const project = getProjectBySlug(slug);
+  if (!project) notFound();
 
-  if (!project) {
-    notFound();
+  const allProjects = getAllProjects();
+  const currentIndex = allProjects.findIndex((item) => item.slug === slug);
+  const moreWork = [1, 2, 3].map(
+    (offset) => allProjects[(currentIndex + offset) % allProjects.length]
+  );
+  const gallery = project.process.filter((section) => section.image);
+
+  const toc = [
+    { label: "Overview", href: "#overview" },
+    { label: "Problems", href: "#problems" },
+    { label: "Solution", href: "#solution" },
+    { label: "Results", href: "#results" },
+    ...project.process
+      .filter((section) => section.heading)
+      .map((section) => ({
+        label: section.heading as string,
+        href: `#${sectionId(section.heading as string)}`,
+      })),
+    { label: "Gallery", href: "#gallery" },
+    { label: "More work", href: "#more-work" },
+  ];
+
+  const meta: Array<[string, React.ReactNode]> = [
+    ["Client", project.title],
+    ["Scope", project.hoverServices ?? project.subtitle],
+    ["Year", project.metadata.timeline],
+    ["Role", project.metadata.role],
+    ["Status", project.metadata.status],
+    ["Tools", project.metadata.tools],
+  ];
+  if (project.externalLink) {
+    meta.push([
+      "Link",
+      <a key="link" href={project.externalLink} target="_blank" rel="noopener noreferrer">
+        {project.externalLink.replace(/^https?:\/\//, "").replace(/\/$/, "")} <ArrowUpRight size={14} />
+      </a>,
+    ]);
   }
 
   return (
-    <main className="case-study-page">
-      <nav className="case-study-nav container">
-        <Link href="/projects" className="back-link">
-          <ArrowLeft size={16} /> Back to Projects
-        </Link>
-        {project.externalLink && (
-          <a href={project.externalLink} target="_blank" rel="noopener noreferrer" className="live-link-btn-top">
-            Visit Live Site <ArrowUpRight size={16} />
-          </a>
-        )}
+    <main className="cs-page">
+      <Link href="/projects" className="cs-back">
+        <ArrowLeft size={14} /> Back
+      </Link>
+      <nav className="cs-toc" aria-label="Case study sections">
+        {toc.map((item) => (
+          <a key={item.href} href={item.href}>{item.label}</a>
+        ))}
       </nav>
 
-      <header className="case-study-header container">
+      <header className="cs-column cs-header" id="overview">
         <h1>{project.title}</h1>
-        <p className="case-study-intro">{project.intro}</p>
-        
-        <div className="case-study-metadata">
-          <div className="meta-col">
-            <span className="meta-label">Role</span>
-            <span className="meta-value">{project.metadata.role}</span>
-          </div>
-          <div className="meta-col">
-            <span className="meta-label">Status</span>
-            <span className="meta-value">{project.metadata.status}</span>
-          </div>
-          <div className="meta-col">
-            <span className="meta-label">Timeline</span>
-            <span className="meta-value">{project.metadata.timeline}</span>
-          </div>
-          <div className="meta-col">
-            <span className="meta-label">Type</span>
-            <span className="meta-value">{project.metadata.type}</span>
-          </div>
-          <div className="meta-col">
-            <span className="meta-label">Tools</span>
-            <span className="meta-value">{project.metadata.tools}</span>
-          </div>
-        </div>
+        <p className="cs-intro">{project.intro}</p>
+        <dl className="cs-meta">
+          {meta.map(([label, value]) => (
+            <div className="cs-meta-row" key={label}>
+              <dt>{label}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
       </header>
 
-      <section className="case-study-hero container">
-        <div className="case-study-hero-img">
-          <Image 
-            src={project.heroImage} 
-            alt={project.title} 
-            fill 
-            className="cover"
+      <figure className="cs-hero">
+        <Image
+          src={project.caseBackground ?? project.heroImage}
+          alt={`${project.title} case study background`}
+          fill
+          priority
+          className="cs-hero-img"
+        />
+        {project.cardVideo && (
+          <video
+            className={`cs-hero-video case-hero-video case-hero-video--${slug}`}
+            src={project.cardVideo}
+            poster={project.heroImage}
+            autoPlay
+            muted
+            loop
+            playsInline
           />
+        )}
+      </figure>
+
+      <section className="cs-column cs-section" id="problems">
+        <h2>Problems</h2>
+        <p>{project.overview.problems}</p>
+      </section>
+      <section className="cs-column cs-section" id="solution">
+        <h2>Solution</h2>
+        <p>{project.overview.solution}</p>
+      </section>
+      <section className="cs-column cs-section" id="results">
+        <h2>Results</h2>
+        <p>{project.overview.results}</p>
+      </section>
+
+      {project.process.map((section, index) => (
+        <section
+          className="cs-column cs-section"
+          id={section.heading ? sectionId(section.heading) : undefined}
+          key={section.heading ?? index}
+        >
+          {section.heading && <h2>{section.heading}</h2>}
+          {section.content.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </section>
+      ))}
+
+      <section className="cs-gallery" id="gallery">
+        <h2 className="cs-column">Gallery</h2>
+        <div className="cs-gallery-track">
+          {gallery.map((section) => (
+            <figure key={section.heading}>
+              <Image src={section.image as string} alt={section.heading ?? project.title} width={960} height={640} />
+              {section.heading && <figcaption>{section.heading}</figcaption>}
+            </figure>
+          ))}
         </div>
       </section>
 
-      <section className="case-study-overview container">
-        <div className="overview-col">
-          <h3>Problems</h3>
-          <p>{project.overview.problems}</p>
-        </div>
-        <div className="overview-col">
-          <h3>Solution</h3>
-          <p>{project.overview.solution}</p>
-        </div>
-        <div className="overview-col">
-          <h3>Results</h3>
-          <p>{project.overview.results}</p>
+      <section className="cs-more" id="more-work">
+        <h2 className="cs-column">More work</h2>
+        <div className="cs-more-grid">
+          {moreWork.map((item) => (
+            <Link href={`/projects/${item.slug}`} className="cs-more-card" key={item.slug}>
+              <span className="cs-more-media">
+                <Image src={item.caseBackground ?? item.heroImage} alt={item.title} fill />
+              </span>
+              <span className="cs-more-name">{item.hoverName ?? item.title}</span>
+              <span className="cs-more-services">{item.hoverServices ?? item.subtitle}</span>
+            </Link>
+          ))}
         </div>
       </section>
 
-      <div className="case-study-content container">
-        {project.process.map((section, index) => (
-          <section key={index} className="process-section">
-            {section.heading && <h2>{section.heading}</h2>}
-            {section.content.map((paragraph, pIndex) => (
-              <p key={pIndex}>{paragraph}</p>
-            ))}
-            {section.image && (
-              <div className="process-image">
-                <Image src={section.image} alt={section.heading || "Process image"} fill className="cover" />
-              </div>
-            )}
-          </section>
-        ))}
+      <div className="cs-cta">
+        {project.externalLink ? (
+          <a href={project.externalLink} target="_blank" rel="noopener noreferrer">
+            Visit the live site <ArrowUpRight size={16} />
+          </a>
+        ) : (
+          <Link href="/projects">Back to projects <ArrowUpRight size={16} /></Link>
+        )}
       </div>
-
-      <section className="case-study-cta container">
-        <a href={project.externalLink} target="_blank" rel="noopener noreferrer" className="live-link-btn">
-          Visit Live Site <ArrowUpRight size={18} />
-        </a>
-      </section>
     </main>
   );
 }

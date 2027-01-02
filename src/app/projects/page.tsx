@@ -4,11 +4,11 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 
-import { getAllProjects } from "@/data/projects";
+import { getAllProjects } from "@/data/projects";import "../project-cards.css";
 
 const projects = getAllProjects();
 
-const contactEmail = "wilson14.ca@gmail.com";
+const contactEmail = "anantichukwudi.c@gmail.com";
 
 const easeOutExpo: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -71,15 +71,13 @@ export default function ProjectsPage() {
             transition={{ duration: 0.32, ease: easeOutExpo }}
           >
             <div className="project-v2-image-wrap">
-              <Image
-                src={project.heroImage}
-                alt={project.title}
-                fill
-                sizes="(max-width: 1120px) 100vw, 50vw"
-                className="cover"
-              />
+              {project.cardVideo ? (
+                <video src={project.cardVideo} poster={project.heroImage} autoPlay muted loop playsInline preload="metadata" aria-label={project.title} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+              ) : (
+                <Image src={project.heroImage} alt={project.title} fill sizes="(max-width: 1120px) 100vw, 50vw" className="cover" />
+              )}
             </div>
-            <h3>{project.title}</h3>
+            <span className="project-v2-hover-chip" aria-hidden="true"><span className="project-v2-hover-name">{project.hoverName ?? project.title}</span><span className="project-v2-hover-services">{project.hoverServices ?? project.subtitle}</span></span><h3>{project.title}</h3>
             <p>{project.subtitle}</p>
           </motion.a>
         ))}

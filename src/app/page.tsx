@@ -81,7 +81,7 @@ const thoughts = [
   },
 ];
 
-const contactEmail = "wilson14.ca@gmail.com";
+const contactEmail = "anantichukwudi.c@gmail.com";
 
 const quoteText =
   "From idea to launch. Clean, scalable digital products built to move fast, stay simple, and perform in real-world use, driven by clarity, structured systems, and intentional design.";
@@ -171,6 +171,62 @@ export default function Home() {
       </motion.section>
 
       <motion.section
+        className="projects-v2 container"
+        id="works-section"
+        initial="hidden"
+        whileInView="visible"
+        viewport={revealViewport}
+        variants={staggerReveal}
+      >
+        <motion.div className="projects-v2-head" variants={itemReveal}>
+          <h2>
+            Featured
+            <br />
+            Projects
+          </h2>
+          <a href="/projects" className="projects-v2-viewall">
+            View All Work <ArrowUpRight size={16} />
+          </a>
+        </motion.div>
+        <div className="projects-v2-grid">
+          {projects.map((project) => (
+            <motion.a
+              key={project.title}
+              href={`/projects/${project.slug}`}
+              className="project-v2-card"
+              variants={itemReveal}
+              whileHover={{ y: -8 }}
+              transition={{ duration: 0.32, ease: easeOutExpo }}
+            >
+              <div className="project-v2-image-wrap">
+                {project.cardVideo ? (
+                  <video
+                    src={project.cardVideo}
+                    poster={project.heroImage}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    preload="metadata"
+                    aria-label={project.title}
+                    style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+                  />
+                ) : (
+                  <Image
+                    src={project.heroImage}
+                    alt={project.title}
+                    fill
+                    sizes="(max-width: 1120px) 100vw, 50vw"
+                    className="cover"
+                  />
+                )}
+              </div>
+              <span className="project-v2-hover-chip" aria-hidden="true"><span className="project-v2-hover-name">{project.hoverName ?? project.title}</span><span className="project-v2-hover-services">{project.hoverServices ?? project.subtitle}</span></span><h3>{project.title}</h3>
+              <p>{project.subtitle}</p>
+            </motion.a>
+          ))}
+        </div>
+      </motion.section><motion.section
         className="bio-v2 container"
         id="about-section"
         initial="hidden"
@@ -262,49 +318,7 @@ export default function Home() {
         </div>
       </motion.section>
 
-      <motion.section
-        className="projects-v2 container"
-        id="works-section"
-        initial="hidden"
-        whileInView="visible"
-        viewport={revealViewport}
-        variants={staggerReveal}
-      >
-        <motion.div className="projects-v2-head" variants={itemReveal}>
-          <h2>
-            Featured
-            <br />
-            Projects
-          </h2>
-          <a href="/projects" className="projects-v2-viewall">
-            View All Work <ArrowUpRight size={16} />
-          </a>
-        </motion.div>
-        <div className="projects-v2-grid">
-          {projects.map((project) => (
-            <motion.a
-              key={project.title}
-              href={`/projects/${project.slug}`}
-              className="project-v2-card"
-              variants={itemReveal}
-              whileHover={{ y: -8 }}
-              transition={{ duration: 0.32, ease: easeOutExpo }}
-            >
-              <div className="project-v2-image-wrap">
-                <Image
-                  src={project.heroImage}
-                  alt={project.title}
-                  fill
-                  sizes="(max-width: 1120px) 100vw, 50vw"
-                  className="cover"
-                />
-              </div>
-              <h3>{project.title}</h3>
-              <p>{project.subtitle}</p>
-            </motion.a>
-          ))}
-        </div>
-      </motion.section>
+      
 
       <motion.section
         className="testimonials-v2 container"
